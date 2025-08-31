@@ -1,6 +1,7 @@
 pub mod history_format;
 pub mod mirror_operation;
 pub mod pipeline;
+pub mod pipeline2;
 pub mod scan_operation;
 pub mod storage;
 pub mod utils;

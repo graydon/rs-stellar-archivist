@@ -50,10 +50,10 @@ pub enum Error {
 
 /// Maximum number of bucket entries to cache in the LRU for deduplication
 /// 1 million entries * ~64 bytes per hash = ~64MB memory max
-const BUCKET_LRU_CACHE_SIZE: usize = 1_000_000;
+pub(crate) const BUCKET_LRU_CACHE_SIZE: usize = 1_000_000;
 
 /// How often to report progress (every N checkpoints)
-const PROGRESS_REPORTING_FREQUENCY: usize = 100;
+pub(crate) const PROGRESS_REPORTING_FREQUENCY: usize = 100;
 
 /// Unified operation trait for scan and mirror
 #[async_trait::async_trait]
@@ -104,7 +104,7 @@ impl Default for PipelineConfig {
 }
 
 /// Represents the source of data for a file fetching task.
-enum FileTaskSource {
+pub(crate) enum FileTaskSource {
     /// Fetch from storage backend.
     Storage { is_optional: bool },
     /// Fetch from already-buffered content. We use this for history files, since both

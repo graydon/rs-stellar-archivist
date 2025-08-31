@@ -250,7 +250,8 @@ impl Storage for HttpStore {
                                     500 | // Internal Server Error
                                     502 | // Bad Gateway
                                     503 | // Service Unavailable
-                                    504 // Gateway Timeout
+                                    504 | // Gateway Timeout
+                                    522 // Cloudflare-specific connection timeout
                                 )
                             });
 
@@ -275,7 +276,7 @@ impl Storage for HttpStore {
                     if attempt >= self.retry_config.max_retries {
                         return Err(io::Error::new(
                             io::ErrorKind::Other,
-                            "Connection failed".to_string(),
+                            format!("Connection failed: {e}"),
                         ));
                     }
                 }

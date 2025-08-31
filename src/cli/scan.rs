@@ -1,6 +1,6 @@
 use crate::cli::{Error, GlobalArgs};
 use crate::{
-    pipeline::{Pipeline, PipelineConfig},
+    pipeline2::{Pipeline, PipelineConfig},
     scan_operation::ScanOperation,
     utils,
 };
